@@ -1843,3 +1843,25 @@ app.listen(PORT, () => {
   console.log(`Servidor LENSOR corriendo en puerto ${PORT}`);
   console.log(`Frontend disponible en: http://localhost:${PORT}`);
 });
+
+// Agrega esto después de las rutas existentes en server.js
+
+// Ruta de salud para verificar que el servidor funciona
+app.get('/api/health', (req, res) => {
+  res.json({ 
+    status: 'OK', 
+    message: 'Servidor LENSOR funcionando correctamente',
+    timestamp: new Date().toISOString()
+  });
+});
+
+// Middleware para manejar errores 404
+app.use((req, res) => {
+  res.status(404).json({ message: 'Ruta no encontrada' });
+});
+
+// Middleware para manejar errores generales
+app.use((err, req, res, next) => {
+  console.error('Error:', err);
+  res.status(500).json({ message: 'Error interno del servidor' });
+});
